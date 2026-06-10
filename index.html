@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
+    <title>Yaz & Tú - Nuestra Historia</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <!-- PANTALLA DE BIENVENIDA -->
+    <div id="welcomeScreen" class="welcome-overlay">
+      <div class="welcome-content">
+        <h1 id="typingText" class="fade-text">Yaz & Tú</h1>
+        <p id="subText" class="fade-text-sub">Una historia que apenas comienza...</p>
+        <button class="btn-open" onclick="enterWebsite()">
+          <i class="fas fa-heart" style="margin-right: 8px;"></i> Entrar a Nuestra Historia
+        </button>
+      </div>
+    </div>
+
+    <!-- FONDO -->
+    <div class="bg-fixed"></div>
+    <div class="star-overlay"></div>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main id="mainContent" class="hidden-content">
+      <!-- SECCIÓN HERO -->
+      <section class="hero active">
+        <div class="hero-content">
+          <h1>Yaz, <span style="color: #f472b6;">mi lugar favorito</span></h1>
+          <p class="subtitle">
+            Cada segundo contigo es un tesoro que guardo en mi corazón.
+          </p>
+
+          <div class="timer-wrapper">
+            <div class="time-segment">
+              <span id="days">00</span>
+              <span class="label">Días</span>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-segment">
+              <span id="hours">00</span>
+              <span class="label">Horas</span>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-segment">
+              <span id="minutes">00</span>
+              <span class="label">Minutos</span>
+            </div>
+            <div class="separator">:</div>
+            <div class="time-segment">
+              <span id="seconds">00</span>
+              <span class="label">Segundos</span>
+            </div>
+          </div>
+
+          <button
+            onclick="scrollToSection('playlist')"
+            class="scroll-indicator"
+            aria-label="Scroll Down"
+          >
+            <i class="fas fa-arrow-down"></i>
+          </button>
+        </div>
+      </section>
+
+      <!-- SECCIÓN PLAYLIST - LAS CANCIONES DE YAZ -->
+      <section id="playlist" class="section">
+        <div class="section-header reveal">
+          <h2>Unas Canciones</h2>
+          <p>Melodías que me hacen pensar en ti, Yaz</p>
+        </div>
+
+        <div class="track-list reveal">
+          <div
+            id="track-perfect"
+            class="track-item"
+            onclick="playSong('perfect')"
+          >
+            <div class="track-icon"><i class="fas fa-play"></i></div>
+            <div class="track-info">
+              <h3>Antes que al mío</h3>
+              <p>Los Claxons</p>
+            </div>
+            <div class="track-duration">4:23</div>
+          </div>
+
+          <div
+            id="track-thousand"
+            class="track-item"
+            onclick="playSong('thousand')"
+          >
+            <div class="track-icon"><i class="fas fa-play"></i></div>
+            <div class="track-info">
+              <h3>Llama Gemela</h3>
+              <p>Odisseo</p>
+            </div>
+            <div class="track-duration">4:45</div>
+          </div>
+
+          <div
+            id="track-allofme"
+            class="track-item"
+            onclick="playSong('allofme')"
+          >
+            <div class="track-icon"><i class="fas fa-play"></i></div>
+            <div class="track-info">
+              <h3>Mezcla de Magia con Veneno</h3>
+              <p>Surfistas del Sistema</p>
+            </div>
+            <div class="track-duration">4:29</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- LÍNEA DE TIEMPO - LA HISTORIA DE YAZ -->
+      <section id="stories" class="section">
+        <div class="section-header reveal">
+          <h2>Nuestra Historia con Yaz</h2>
+          <p>
+            Desde el primer "hola" hasta cada momento especial que compartimos.
+          </p>
+        </div>
+
+        <div class="timeline">
+          <div class="timeline-box left reveal">
+            <div class="date-badge">El Primer Día</div>
+            <div class="box-content">
+              <h3><i class="fas fa-comments"></i> El Primer "Hola"</h3>
+              <p>
+                Recuerdo que me saludaste... Ese día todo comenzó. Una notificación, un mensaje, una sonrisa.
+                Sin saberlo, ese simple "hola" cambiaría mi vida para siempre.
+                Así empezó todo contigo, Yaz.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-box right reveal">
+            <div class="date-badge">Tus Ojos Me Encantan</div>
+            <div class="box-content">
+              <h3><i class="fas fa-eye"></i> También el resto de ti</h3>
+              <p>
+                Mi corazón latía más rápido que nunca. En ese momento supe que quería trabajar ahí, 
+                y te lo digo siempre. Aún recuerdo el primer momento en que te vi. 
+                No sabía que esa imagen se quedaría grabada en mí para siempre.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-box left reveal">
+            <div class="date-badge">Te Amo</div>
+            <div class="box-content">
+              <h3><i class="fas fa-heart"></i> Te Adoro</h3>
+              <p>
+                Dejó de ser "tú" y "yo" para convertirse en "nosotros". El día que decidimos caminar juntos, 
+                cuidarnos y querernos. Una de las mejores decisiones de mi vida... y de la tuya también, amor.
+                Sabía que habría días difíciles, que en algún momento alguno querría separarse... 
+                pero también sabía que si no te pedía estar contigo, me arrepentiría el resto de mi vida.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-box right reveal">
+            <div class="date-badge">Noches Contigo</div>
+            <div class="box-content">
+              <h3><i class="fas fa-sun"></i> Amo Despertar Contigo</h3>
+              <p>
+                No sabes lo que es despertar junto a ti y, de verdad, de verdad sentir que te amo, amor. 
+                Despertar con tus ojos... Tal vez yo no crea en Dios, pero creo en ti, 
+                y sé que alguien te puso ahí... para mí.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-box left reveal">
+            <div class="date-badge">Necesito Más Tiempo</div>
+            <div class="box-content">
+              <h3>
+                <i class="fas fa-infinity"></i> Más Juntos
+              </h3>
+              <p>
+                Dicen que el enamoramiento dura 3 meses... o un poquito más, amor. 
+                Pero aún estoy enamorado de ti, aún siento que me falta tiempo, 
+                que no hemos pasado el suficiente tiempo juntos. Espero que una vida nos sea suficiente... 
+                y si no... pasaremos la eternidad juntos.
+              </p>
+            </div>
+          </div>
+
+          <div class="timeline-box right reveal">
+            <div class="date-badge">Tu Sonrisa</div>
+            <div class="box-content">
+              <h3><i class="fas fa-smile"></i> La Razón de Mi Felicidad</h3>
+              <p>
+                Cada día a tu lado es un regalo. Quiero estar ahí contigo en épocas buenas, 
+                malas, regulares... pero siempre juntos. Gracias por existir, coneja.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- GALERÍA - FOTOS DE YAZ -->
+      <section class="section">
+        <div class="section-header reveal">
+          <h2>Momentos Especiales</h2>
+          <p>Aquí lo que me hace feliz</p>
+        </div>
+        <div class="gallery-container reveal">
+          <div class="polaroid rotate-left">
+            <img
+              src="https://i.postimg.cc/7ZZZvqXg/Whats-App-Image-2026-06-09-at-10-46-16-PM-(1).jpg"
+              alt="Momento especial"
+            />
+            <div class="caption">Tú</div>
+          </div>
+          <div class="polaroid rotate-right">
+            <img
+              src="https://i.postimg.cc/Gmmm0bzJ/Whats-App-Image-2026-06-09-at-10-46-16-PM.jpg"
+              alt="Te Amo"
+            />
+            <div class="caption">Te Amo Muchísimo</div>
+          </div>
+          <div class="polaroid rotate-left">
+            <img
+              src="https://i.postimg.cc/wjjjK9FR/Whats-App-Image-2026-06-09-at-10-46-16-PM-(2).jpg"
+              alt="Gracias"
+            />
+            <div class="caption">Gracias por tanto, coneja</div>
+          </div>
+        </div>
+        <p style="text-align: center; margin-top: 20px; opacity: 0.7;">
+          <i class="fas fa-camera"></i> Te adoro
+        </p>
+      </section>
+
+      <!-- SECCIÓN FINAL PARA YAZ -->
+      <section class="section closing-section reveal">
+        <div class="closing-content">
+          <h2 class="gradient-text-big">
+            Yaz, cada recuerdo contigo<br />vive aquí,<br /><span
+              class="highlight-pink"
+              >para siempre</span
+            >
+          </h2>
+
+          <div class="glow-box">
+            <i
+              class="fas fa-heart heart-beat"
+              id="loveIcon"
+              onclick="createHeartShower()"
+            ></i>
+            <p>
+              Gracias por ser parte de mi vida, Yaz. Cada segundo a tu lado
+              es un regalo que atesoro profundamente.
+            </p>
+            <p style="margin-top: 15px; font-size: 0.9rem; opacity: 0.8;">
+              <i class="fas fa-hand-peace"></i> Haz clic en el corazón para llenar todo de amor
+            </p>
+          </div>
+        </div>
+      </section>
+
+      <footer>
+        <p>Hecho con todo mi corazón, para ti, Yaz.</p>
+        <p style="margin-top: 8px; font-size: 0.8rem;">
+          <i class="fas fa-music"></i> Eres mi canción favorita
+        </p>
+      </footer>
+    </main>
+
+    <!-- REPRODUCTOR MUSICAL FLOTANTE -->
+    <div class="music-floater" id="playerBar">
+      <div class="floater-info">
+        <div class="equalizer"><span></span><span></span><span></span></div>
+        <span id="currentSongTitle" class="song-title">Elige una canción...</span>
+      </div>
+      <button
+        onclick="toggleMusic()"
+        class="btn-control"
+        aria-label="Reproducir Música"
+      >
+        <i class="fas fa-play" id="mainPlayIcon"></i>
+      </button>
+    </div>
+
+    <!-- AUDIO -->
+    <audio id="myAudio" preload="auto">
+      <source src="myAudio/Antes.mp3" type="audio/mpeg" />
+    </audio>
+
+    <script src="script.js"></script>
+  </body>
+</html>
